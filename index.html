@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FACE SCANNER — TIME MODE</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Unbounded:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+  <video id="vid" autoplay muted playsinline></video>
+  <canvas id="overlay"></canvas>
+  <div id="tileLayer"></div>
+
+  <div class="grid"></div>
+  <div class="scanline"></div>
+  <div class="fd-scan"></div>
+  <div class="vignette"></div>
+
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+
+  <div id="plate-tl">
+    <div class="main-title" id="mainTitle">FACE SCANNER</div>
+    <div class="sub-title" id="subTitle">TIME MODE</div>
+  </div>
+  <div id="plate-tr">
+    <div class="mesh-label">68-PT MESH</div>
+    <div class="live-label" id="liveLabel">LIVE</div>
+  </div>
+  <div id="time-indicator"></div>
+
+  <div id="axis-left">
+    <span>03</span><span>00</span><span>-14</span><span>-28</span><span>-42</span>
+  </div>
+  <div id="axis-right">
+    <span>sn:41</span><span>en:55</span><span>Z</span><span>X</span><span>Y</span>
+  </div>
+
+  <!-- Night (11PM–5AM) destruction controls -->
+  <div id="controls">
+    <div id="controls-label">DESTRUCTION MODE</div>
+    <div id="mode-grid">
+      <button class="mode-btn active" data-mode="none">NONE</button>
+      <button class="mode-btn" data-mode="ripple">RIPPLE</button>
+      <button class="mode-btn" data-mode="melt">MELT</button>
+      <button class="mode-btn" data-mode="mirror">MIRROR</button>
+      <button class="mode-btn" data-mode="stretch">STRETCH</button>
+      <button class="mode-btn" data-mode="glitch">GLITCH</button>
+      <button class="mode-btn" data-mode="swirl">SWIRL</button>
+      <button class="mode-btn" data-mode="liquid">LIQUID</button>
+      <button class="mode-btn" data-mode="shatter">SHATTER</button>
+    </div>
+    <div id="intensity-row">
+      <span class="ctrl-label">INTENSITY</span>
+      <input type="range" id="intensitySlider" min="10" max="100" value="50" step="1" />
+      <span id="intensityVal">50%</span>
+    </div>
+  </div>
+
+  <div id="status">AWAITING SUBJECT</div>
+
+  <div id="credit-strip">
+    <div class="credit-block">
+      <span class="credit-label">MODE</span>
+      <span class="credit-name" id="creditMode">--</span>
+    </div>
+    <div class="credit-block" style="text-align:center;align-items:center;">
+      <span class="credit-label">FACE ROOM</span>
+      <span class="credit-name" style="font-size:7px;color:rgba(255,255,255,0.3);font-family:'IBM Plex Mono',monospace;font-weight:400;letter-spacing:0.14em;">BIOMETRIC ANALYSIS</span>
+    </div>
+    <div class="credit-block" style="text-align:right;align-items:flex-end;">
+      <span class="credit-label">TIME</span>
+      <span class="credit-name" id="creditTime">--:--</span>
+    </div>
+  </div>
+
+  <button id="captureBtn">[ &#9901; CAPTURE ]</button>
+  <div id="flashOverlay"></div>
+  <div id="captureToast">IMAGE CAPTURED</div>
+
+  <button id="startBtn">
+    [ INITIALIZE ]
+    <span class="btn-sub">START FACE SCANNER</span>
+  </button>
+
+</body>
+</html>
